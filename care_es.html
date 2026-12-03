@@ -294,6 +294,13 @@
     @view-transition { navigation: auto; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; animation-timing-function: cubic-bezier(.22,1,.36,1); }
   @media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
+
+  /* Footer "Contact us": a quiet label with thin icon links (email, Instagram). */
+  footer .footer-contact { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; }
+  footer .footer-contact a { display: inline-flex; align-items: center; margin: 0 !important; padding: 0 !important; border: 0 !important; color: var(--ink-whisper); }
+  footer .footer-contact a:hover { color: var(--clay); }
+  .footer-text .footer-contact a { color: var(--ink-soft); }
+  .footer-text .footer-contact a:hover { color: var(--clay); }
 </style>
 </head>
 <body>
@@ -428,7 +435,7 @@
     <div class="footer-text">
       <a href="/index_es">Inicio</a>
       <a href='/care_es'>Apoyo</a>
-      <a href="https://www.instagram.com/unspoken_global/" target="_blank" rel="noopener">Instagram</a>
+      <span class="footer-contact"><span>Contacto</span><a href="mailto:hello@unspoken.global" aria-label="hello@unspoken.global" title="hello@unspoken.global"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a><a href="https://www.instagram.com/unspoken_global/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a></span>
     </div>
   </div>
 </footer>
