@@ -4,7 +4,7 @@ Needs only Python 3 (no installs). For every page (index, care, privacy, terms) 
   2. app links whose ?lang= is not the page's language
   3. links that send a reader to another language's page (the language menu is allowed)
   4. a page whose layout differs from the English one (a section added in one language only)
-  5. English left on a RU/ES/DE page (a sentence of 4+ words identical to the English page)
+  5. English left on a RU/ES/DE page (a sentence of 4+ words, or a link's text, identical to the English page)
   6. pages missing from sitemap.xml
 Exit code 1 if anything is found."""
 import os, re, sys
@@ -15,6 +15,7 @@ PAGES = ['index', 'care', 'privacy', 'terms']
 LANGS = ['en', 'ru', 'es', 'de']
 INLINE = {'em', 'i', 'strong', 'b', 'span', 'br', 'small', 'svg', 'path', 'circle', 'line', 'rect', 'g', 'polyline'}
 SKIP_TEXT = {'script', 'style', 'svg'}
+SAME_IN_EVERY_LANGUAGE = {'Unspoken', 'unspoken', 'Instagram', 'Elio', 'EN', 'RU', 'ES', 'DE'}  # names: add new ones here
 
 
 def fname(page, lang):
@@ -45,8 +46,8 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.lang, self.canonical, self.og = None, None, None
-        self.links, self.shape, self.text = [], [], []
-        self.skip = 0
+        self.links, self.shape, self.text, self.link_text = [], [], [], []
+        self.skip, self.in_a = 0, 0
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -58,6 +59,8 @@ class Page(HTMLParser):
             self.og = a.get('content')
         if tag == 'a' and a.get('href'):
             self.links.append(a['href'])
+        if tag == 'a':
+            self.in_a += 1
         if tag in SKIP_TEXT:
             self.skip += 1
         if tag not in INLINE and tag not in ('meta', 'link', 'title', 'head', 'html', 'script', 'style'):
@@ -66,12 +69,16 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         if tag in SKIP_TEXT and self.skip:
             self.skip -= 1
+        if tag == 'a' and self.in_a:
+            self.in_a -= 1
 
     def handle_data(self, data):
         if not self.skip:
             t = re.sub(r'\s+', ' ', data).strip()
             if t:
                 self.text.append(t)
+                if self.in_a:
+                    self.link_text.append(t)
 
 
 def read(path):
@@ -116,6 +123,10 @@ for page in PAGES:
             for t in p.text:
                 if t in en_text and not t.startswith('"'):
                     problems.append(f'{f}: English left: "{t[:90]}"')
+            en_links = {t for t in en.link_text if re.search('[A-Za-z]{3,}', t)} - SAME_IN_EVERY_LANGUAGE
+            for t in p.link_text:
+                if t in en_links and '@' not in t and not re.fullmatch(r'[\w.-]+\.[a-z]{2,}', t):  # skip emails and web addresses
+                    problems.append(f'{f}: English link text left: "{t[:60]}"')
 
 if os.path.exists('sitemap.xml'):
     locs = {l.rstrip('/') for l in re.findall(r'<loc>([^<]+)</loc>', open('sitemap.xml', encoding='utf-8').read())}
