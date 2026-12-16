@@ -6,6 +6,7 @@ Needs only Python 3 (no installs). For every page (index, care, privacy, terms) 
   4. a page whose layout differs from the English one (a section added in one language only)
   5. English left on a RU/ES/DE page (a sentence of 4+ words, or a link's text, identical to the English page)
   6. pages missing from sitemap.xml
+  7. hidden notes: _redirects lost the rules that stop CLAUDE.md and .claude/ being served
 Exit code 1 if anything is found."""
 import os, re, sys
 from html.parser import HTMLParser
@@ -135,6 +136,13 @@ if os.path.exists('sitemap.xml'):
             if url(page, lang).rstrip('/') not in locs:
                 problems.append(f'sitemap.xml: missing {url(page, lang)}')
 
+toml = open('netlify.toml', encoding='utf-8').read() if os.path.exists('netlify.toml') else ''
+red = open('_redirects', encoding='utf-8').read() if os.path.exists('_redirects') else ''
+for path in ('/CLAUDE.md', '/.claude/*'):
+    p = re.escape(path)
+    if not (re.search(r'from\s*=\s*"' + p + r'"[^\[]*status\s*=\s*404', toml) or re.search(r'(?m)^\s*' + p + r'\s+\S+\s+404', red)):
+        problems.append(f'_redirects: no 404 rule for {path}; the internal notes would be public on unspoken.global')
+
 problems = list(dict.fromkeys(problems))
-print('\n'.join(problems) if problems else 'OK: all 16 pages complete, links in the right language, layouts match, no English left, sitemap complete')
+print('\n'.join(problems) if problems else 'OK: all 16 pages complete, links in the right language, layouts match, no English left, sitemap complete, notes hidden')
 sys.exit(1 if problems else 0)
