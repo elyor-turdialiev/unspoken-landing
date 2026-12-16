@@ -16,6 +16,7 @@ Elio approves every preview before it goes live. He should never be the one to f
    - a page whose layout differs from the English one
    - English left on a RU, ES or DE page
    - pages missing from `sitemap.xml`
+   - `_redirects` missing the 404 rules for `/CLAUDE.md` and `/.claude/*` (on 2026-12-16 a Shifo session committed an old copy of its settings file and its notes were public for about an hour)
 
    Fix everything it reports; it must say OK.
 2. **Read the changed text in all four languages** with the Proofread plugin, against `unspoken-brand`. Check:
