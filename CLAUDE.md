@@ -28,12 +28,12 @@ Plain HTML; each page carries its own `<style>` block and scripts. No build step
 - **Every page exists four times:** `index.html`, `care.html`, `privacy.html`, `terms.html` (English) and the same name with `_ru`, `_es`, `_de`. **A change to one page goes into all four language files.** Each language also has its own link-preview image (`og-image*.png`).
 - Links into the app carry the page language: `https://app.unspoken.global/?lang=en` (or `ru`, `es`, `de`).
 - The footer is the same on all 16 pages: "Contact us" with thin email and Instagram icons, then Privacy and Terms.
+- Fonts are self-hosted in `fonts/` (Fraunces, Inter Tight, and Lora for Cyrillic headings; OFL licences beside them), loaded by `fonts/fonts.css`. Never link Google Fonts or any other outside host.
 - `sitemap.xml`, `robots.txt`, `site.webmanifest` and the icons sit at the root. Update the sitemap when a page is added.
 - `_redirects` keeps `CLAUDE.md` and `.claude/` from being served. Keep it when you add files.
 
 ## Open questions for Elio (don't fix without asking)
 
-- Fonts (Fraunces, Inter Tight) load from Google's servers; the privacy-first rule says self-host them.
 - The README is two lines; it should say what the site is and how to change it.
 
 ## Keep this file current

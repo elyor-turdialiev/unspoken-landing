@@ -12,9 +12,9 @@
   <link rel="alternate" hreflang="x-default" href="https://unspoken.global/terms" />
   <meta name="description" content="Terms of service for Unspoken. What the service is, how to use it, and what we ask of each other." />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" href="/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css">
 
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -211,6 +211,23 @@
   footer .footer-contact a:hover { color: var(--clay); }
   .footer-text .footer-contact a { color: var(--ink-soft); }
   .footer-text .footer-contact a:hover { color: var(--clay); }
+
+  /* Taste pass, Dec 2026: finger-sized targets */
+  footer .footer-text > a, footer .footer-contact a { position: relative; }
+  footer .footer-text > a::after { content: ""; position: absolute; inset: -12px -4px; }
+  footer .footer-contact { gap: 20px; }
+  footer .footer-contact a::after { content: ""; position: absolute; inset: -14px -12px; }
+
+  /* Taste pass: no text under 12.5px */
+  .eyebrow, .group-title { font-size: 13px; }
+
+  /* Taste pass: every tap area at least 44px */
+  .logo, .back-link, .line-number { position: relative; }
+  .logo::after { content: ""; position: absolute; inset: -6px 0; }
+  .back-link::after { content: ""; position: absolute; inset: -11px -6px; }
+  .line-number::after { content: ""; position: absolute; inset: -7px 0; }
+  footer .footer-text > a::after { inset: -14px -10px; }
+  footer .footer-contact a::after { inset: -14px -14px; }
 </style>
 </head>
 <body>

@@ -27,9 +27,9 @@
 <meta name="twitter:description" content="Тихое, приватное пространство для того, что ты несёшь." />
 
 <!-- Fonts: Fraunces (serif, literary warmth) + Inter Tight (clean sans for UI) -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
 
 <!-- Favicon placeholder (emoji for now, replace when logo is ready) -->
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -1185,6 +1185,57 @@
   footer .footer-contact { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; }
   footer .footer-contact a { display: inline-flex; align-items: center; margin: 0 !important; padding: 0 !important; border: 0 !important; color: var(--ink-whisper); }
   footer .footer-contact a:hover { color: var(--clay); }
+
+  /* Taste pass, Dec 2026: fewer labels, readable small text, finger-sized targets */
+  .whisper-meta, .whisper-track .whisper-meta { font-size: 12.5px; letter-spacing: .02em; text-transform: none; }
+  .letgo-label { font: italic 400 16px/1.4 var(--serif); letter-spacing: 0; text-transform: none; color: var(--ink-soft); }
+  .letter-eyebrow, .lr-visual-label { font: italic 400 14px/1.3 var(--serif); letter-spacing: 0; text-transform: none; color: var(--ink-soft); }
+  .letter-footer { font-size: 12.5px; letter-spacing: .02em; text-transform: none; }
+  .step { padding-top: 0; }
+  .promise-list { grid-template-columns: 1fr; gap: 0; }
+  .promise { display: grid; grid-template-columns: minmax(200px, 1fr) 2fr; gap: 8px 40px; align-items: baseline; padding: 22px 0; }
+  .promise:last-child { border-bottom: 1px solid var(--rule); }
+  @media (max-width: 640px) { .promise { grid-template-columns: 1fr; } }
+  .cta-secondary, .lang-btn, footer .footer-links > a, footer .footer-contact a, .letgo-row button { position: relative; }
+  .cta-secondary::after { content: ""; position: absolute; inset: -12px -10px; }
+  .lang-btn::after { content: ""; position: absolute; inset: -6px -4px; }
+  .lang-menu a { padding: 14px 16px; }
+  footer .footer-links > a::after { content: ""; position: absolute; inset: -12px -4px; }
+  footer .footer-contact { gap: 20px; }
+  footer .footer-contact a::after { content: ""; position: absolute; inset: -14px -12px; }
+  .letgo-row button::after { content: ""; position: absolute; inset: -8px -6px; }
+
+  /* Taste pass: the product on the first screen (wide screens only) */
+  .hero-body { display: block; }
+  .hero-visual { display: none; }
+  @media (min-width: 1100px) {
+    .hero-body { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 56px; align-items: start; }
+    .hero-visual { display: block; position: relative; margin-top: 4px; }
+  }
+  @media (min-width: 1320px) { .hero-visual { margin-right: -90px; } }
+  .hv-card { position: absolute; background: var(--cream); border: 1px solid var(--rule); border-radius: 6px;
+    box-shadow: 0 30px 60px -30px rgba(26,22,19,.18), 0 8px 24px -12px rgba(26,22,19,.08); }
+  .hv-card::before { content: ""; position: absolute; top: -7px; left: 50%; transform: translateX(-50%); width: 46px; height: 13px; background: rgba(184,92,60,.16); border-radius: 2px; }
+  .hv-letter { position: relative; margin: 92px 0 0 84px; padding: 30px 30px 26px; transform: rotate(1.2deg); }
+  .hv-entry { top: 0; left: 0; width: 290px; padding: 24px 24px 20px; transform: rotate(-1.6deg); z-index: 1; }
+  .hv-meta { font: italic 400 14px/1.3 var(--serif); color: var(--ink-whisper); margin-bottom: 10px; }
+  .hv-entry p { font: italic 400 18px/1.5 var(--serif); color: var(--ink); }
+  .hv-letter { padding-top: 104px; }
+  .hv-letter h3 { font: 400 22px/1.2 var(--serif); letter-spacing: -.01em; color: var(--ink); margin-bottom: 10px; }
+  .hv-letter p { font: 400 16px/1.55 var(--serif); color: var(--ink-soft); }
+  .hv-cap { margin: 18px 0 0 84px; font: 400 12.5px/1.4 var(--sans); color: var(--ink-whisper); }
+
+  /* Taste pass: no text under 12.5px */
+  .lang-btn { font-size: 13px; }
+  .letgo-row button { font-size: 13px; }
+  .lr-meta, .lr-footer-note { font-size: 12.5px; }
+
+  /* Taste pass: every tap area at least 44px */
+  .logo { position: relative; }
+  .logo::after { content: ""; position: absolute; inset: -6px 0; }
+  .lang-menu a { padding-top: 17px; padding-bottom: 17px; }
+  footer .footer-links > a::after { inset: -14px -10px; }
+  footer .footer-contact a::after { inset: -14px -14px; }
 </style>
 </head>
 <body>
@@ -1217,24 +1268,31 @@
 <!-- HERO -->
 <section class="hero">
   <div class="wrap">
-    <div class="eyebrow">Чувствам нужно слово • Тихое место в интернете</div>
     <h1>Напиши то, что <em>не выговорить</em> вслух.</h1>
-    <p class="lede">
-      Тихое, только твоё место для того, что ты несёшь — тяжесть, которой не с кем поделиться, и радость, которую не объяснить словами. Еженедельное отражение из твоих собственных слов. И когда писать недостаточно — разговор с живым человеком.
-    </p>
+    <div class="hero-body">
+      <div class="hero-copy">
+      <p class="lede">
+        Тихое, только твоё место для того, что ты несёшь — тяжесть, которой не с кем поделиться, и радость, которую не объяснить словами. Еженедельное отражение из твоих собственных слов. И когда писать недостаточно — разговор с живым человеком.
+      </p>
 
-    <div class="hero-cta-group">
-      <a href="https://app.unspoken.global/?lang=ru" class="cta-primary">Начать тихо</a>
-      <a href="https://app.unspoken.global/?lang=ru" class="cta-secondary">Или войти</a>
+      <div class="hero-cta-group">
+        <a href="https://app.unspoken.global/?lang=ru" class="cta-primary">Начать тихо</a>
+        <a href="https://app.unspoken.global/?lang=ru" class="cta-secondary">Или войти</a>
+      </div>
+      <p class="cta-note">Бесплатно. Приватно по умолчанию. Это читаешь только ты.</p>
+      </div>
+      <div class="hero-visual" role="img" aria-label="Пример записи и воскресного письма">
+        <div class="hv-card hv-entry"><div class="hv-meta">Пример · Вторник · Усталость</div><p>Длинный день. Уже трижды говорю «всё нормально», а ещё нет и обеда.</p></div>
+        <div class="hv-card hv-letter"><div class="hv-meta">Воскресенье · Твоё письмо</div><h3>Неделя слов «всё нормально».</h3><p>В четверг вместо этого в записи появилось «тяжело». Это было честно.</p></div>
+        <div class="hv-cap">Пример. Твоё письмо будет из твоих собственных слов.</div>
+      </div>
     </div>
-    <p class="cta-note">Бесплатно. Приватно по умолчанию. Это читаешь только ты.</p>
   </div>
 </section>
 
 <!-- WHISPERS (social proof via example entries) -->
 <section class="whispers fade-in">
   <div class="wrap">
-    <div class="section-label">— То, что люди несут в себе —</div>
     <div class="whisper-marquee">
       <div class="whisper-row">
         <div class="whisper-track">
@@ -1342,7 +1400,7 @@
       </div>
     </div>
       <form class="letgo" novalidate aria-label="Напиши что-нибудь и отпусти. Ничего не сохраняется и не отправляется.">
-      <div class="letgo-label">— Или скажи одно, и отпусти —</div>
+      <div class="letgo-label">Или скажи одно, и отпусти</div>
       <div class="letgo-row">
         <input type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="То, что не звучало вслух…" aria-label="То, что не звучало вслух…">
         <button type="submit" disabled>Отпустить</button>
@@ -1357,30 +1415,15 @@
 <section class="reflection-preview fade-in">
   <div class="wrap">
     <div class="reflection-copy">
-      <div class="micro-label">— Что ты получаешь взамен —</div>
-      <h2>Первое приложение, которое <em>читает тебя</em> тебе обратно.</h2>
+      <h2>Приложение, которое читает тебя тебе обратно.</h2>
       <p>Большинство приложений дают график. Мы даём письмо.</p>
       <p>Каждое воскресенье Unspoken пишет тебе о твоей неделе — из твоих же слов и рисунков. Не терапия. Не оценка. Зеркало.</p>
       <p>Ты увидишь слово, к которому снова и снова возвращались твои мысли, и фразу, которая значила больше, чем казалось.</p>
-      <div class="reflection-stats">
-        <div class="stat-item">
-          <div class="num">1</div>
-          <div class="lbl">Письмо в неделю</div>
-        </div>
-        <div class="stat-item">
-          <div class="num">∞</div>
-          <div class="lbl">Слов, которые ты можешь написать</div>
-        </div>
-        <div class="stat-item">
-          <div class="num">0</div>
-          <div class="lbl">Вещей, показанных без твоего ведома</div>
-        </div>
-      </div>
     </div>
 
     <div class="letter">
       <div class="letter-header">
-        <div class="letter-eyebrow">— Пример письма —</div>
+        <div class="letter-eyebrow">Пример письма</div>
         <div class="letter-date">20 июля — 26 июля</div>
       </div>
       <h3>Неделя, которая всё время <em>тянулась к людям</em>.</h3>
@@ -1389,7 +1432,7 @@
         <div class="letter-pullquote">«Кажется, я счастливее, чем позволяю себе признать.»</div>
         <p>В понедельник ты выбрал <strong>усталость</strong>, а к пятнице — <strong>надежду</strong>. Что-то изменилось между ними. Может быть, к этому причастны люди, о которых ты писал.</p>
       </div>
-      <div class="letter-footer">— Пример · Твоё письмо будет о твоей неделе —</div>
+      <div class="letter-footer">Пример · Твоё письмо будет о твоей неделе</div>
     </div>
   </div>
 </section>
@@ -1398,8 +1441,8 @@
 <section class="listening-room fade-in">
   <div class="wrap">
     <a href="https://app.unspoken.global/talk?lang=ru" class="lr-visual lr-visual-link">
-      <div class="lr-visual-label">— Комната слушания —</div>
-      <div class="lr-visual-title">Здесь кто-то<br>готов <em>выслушать.</em></div>
+      <div class="lr-visual-label">Комната слушания</div>
+      <div class="lr-visual-title">Здесь кто-то<br>готов выслушать.</div>
 
       <div class="lr-listener">
         <div class="lr-listener-row">
@@ -1418,8 +1461,7 @@
     </a>
 
     <div class="lr-copy">
-      <div class="micro-label">— Когда писать недостаточно —</div>
-      <h2>Иногда нужен <em>живой человек</em> на другом конце.</h2>
+      <h2>Иногда нужен живой человек на другом конце.</h2>
       <p>Для моментов, когда писать недостаточно, Комната слушания открыта.</p>
       <p>В пилотный период в комнате тебя слушает основатель Unspoken. По мере роста к нам присоединятся обученные слушатели и психологи.</p>
       <p>Твоя анонимность сохраняется. На другой стороне — живой человек, который тихо побудет с тобой двадцать минут.</p>
@@ -1449,30 +1491,26 @@
 <!-- HOW IT WORKS -->
 <section class="how fade-in">
   <div class="wrap">
-    <h2 class="section-title">Четыре шага. Без <em>лишнего.</em></h2>
+    <h2 class="section-title">Как это устроено.</h2>
     <p class="section-intro">
       Unspoken — это не социальная сеть. Здесь нет профилей, лайков, подписчиков. Только ты, страница, живой человек, когда он нужен, и тихое отражение в конце недели.
     </p>
     <div class="steps">
       <div class="step">
-        <div class="step-num">01</div>
         <h3 class="step-title">Пиши или рисуй</h3>
         <p class="step-text">Бесплатный аккаунт — только email. Печатай, рисуй или диктуй голосом. Это читаешь только ты.</p>
       </div>
       <div class="step">
-        <div class="step-num">02</div>
+        <h3 class="step-title">Письмо недели</h3>
+        <p class="step-text">Каждое воскресенье — письмо, написанное тебе из твоих же слов и рисунков. Не график настроения. Зеркало.</p>
+      </div>
+      <div class="step">
         <h3 class="step-title">Отрази рисунок</h3>
         <p class="step-text">Не знаешь, что получилось? Нажми «Отразить» — и получи короткое, бережное прочтение твоих линий. Никогда не диагноз.</p>
       </div>
       <div class="step">
-        <div class="step-num">03</div>
         <h3 class="step-title">Поговори с живым человеком</h3>
         <p class="step-text">Когда писать недостаточно, Комната слушания открыта. Двадцать тихих минут с человеком.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">04</div>
-        <h3 class="step-title">Письмо недели</h3>
-        <p class="step-text">Каждое воскресенье — письмо, написанное тебе из твоих же слов и рисунков. Не график настроения. Зеркало.</p>
       </div>
     </div>
   </div>
@@ -1481,7 +1519,7 @@
 <!-- PROMISES -->
 <section class="promises fade-in">
   <div class="wrap">
-    <h2 class="section-title">Чего мы <em>никогда</em> не сделаем.</h2>
+    <h2 class="section-title">Чего мы никогда не сделаем.</h2>
     <p class="section-intro">Несколько обещаний, которые мы записываем до того, как запустим хоть одну функцию.</p>
     <div class="promise-list">
       <div class="promise">

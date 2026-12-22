@@ -27,9 +27,9 @@
 <meta name="twitter:description" content="Un espacio privado y anónimo para lo que llevas dentro." />
 
 <!-- Fonts: Fraunces (serif, literary warmth) + Inter Tight (clean sans for UI) -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,500&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
 
 <!-- Favicon placeholder (emoji for now, replace when logo is ready) -->
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -1182,6 +1182,57 @@
   footer .footer-contact { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; }
   footer .footer-contact a { display: inline-flex; align-items: center; margin: 0 !important; padding: 0 !important; border: 0 !important; color: var(--ink-whisper); }
   footer .footer-contact a:hover { color: var(--clay); }
+
+  /* Taste pass, Dec 2026: fewer labels, readable small text, finger-sized targets */
+  .whisper-meta, .whisper-track .whisper-meta { font-size: 12.5px; letter-spacing: .02em; text-transform: none; }
+  .letgo-label { font: italic 400 16px/1.4 var(--serif); letter-spacing: 0; text-transform: none; color: var(--ink-soft); }
+  .letter-eyebrow, .lr-visual-label { font: italic 400 14px/1.3 var(--serif); letter-spacing: 0; text-transform: none; color: var(--ink-soft); }
+  .letter-footer { font-size: 12.5px; letter-spacing: .02em; text-transform: none; }
+  .step { padding-top: 0; }
+  .promise-list { grid-template-columns: 1fr; gap: 0; }
+  .promise { display: grid; grid-template-columns: minmax(200px, 1fr) 2fr; gap: 8px 40px; align-items: baseline; padding: 22px 0; }
+  .promise:last-child { border-bottom: 1px solid var(--rule); }
+  @media (max-width: 640px) { .promise { grid-template-columns: 1fr; } }
+  .cta-secondary, .lang-btn, footer .footer-links > a, footer .footer-contact a, .letgo-row button { position: relative; }
+  .cta-secondary::after { content: ""; position: absolute; inset: -12px -10px; }
+  .lang-btn::after { content: ""; position: absolute; inset: -6px -4px; }
+  .lang-menu a { padding: 14px 16px; }
+  footer .footer-links > a::after { content: ""; position: absolute; inset: -12px -4px; }
+  footer .footer-contact { gap: 20px; }
+  footer .footer-contact a::after { content: ""; position: absolute; inset: -14px -12px; }
+  .letgo-row button::after { content: ""; position: absolute; inset: -8px -6px; }
+
+  /* Taste pass: the product on the first screen (wide screens only) */
+  .hero-body { display: block; }
+  .hero-visual { display: none; }
+  @media (min-width: 1100px) {
+    .hero-body { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 56px; align-items: start; }
+    .hero-visual { display: block; position: relative; margin-top: 4px; }
+  }
+  @media (min-width: 1320px) { .hero-visual { margin-right: -90px; } }
+  .hv-card { position: absolute; background: var(--cream); border: 1px solid var(--rule); border-radius: 6px;
+    box-shadow: 0 30px 60px -30px rgba(26,22,19,.18), 0 8px 24px -12px rgba(26,22,19,.08); }
+  .hv-card::before { content: ""; position: absolute; top: -7px; left: 50%; transform: translateX(-50%); width: 46px; height: 13px; background: rgba(184,92,60,.16); border-radius: 2px; }
+  .hv-letter { position: relative; margin: 92px 0 0 84px; padding: 30px 30px 26px; transform: rotate(1.2deg); }
+  .hv-entry { top: 0; left: 0; width: 290px; padding: 24px 24px 20px; transform: rotate(-1.6deg); z-index: 1; }
+  .hv-meta { font: italic 400 14px/1.3 var(--serif); color: var(--ink-whisper); margin-bottom: 10px; }
+  .hv-entry p { font: italic 400 18px/1.5 var(--serif); color: var(--ink); }
+  .hv-letter { padding-top: 104px; }
+  .hv-letter h3 { font: 400 22px/1.2 var(--serif); letter-spacing: -.01em; color: var(--ink); margin-bottom: 10px; }
+  .hv-letter p { font: 400 16px/1.55 var(--serif); color: var(--ink-soft); }
+  .hv-cap { margin: 18px 0 0 84px; font: 400 12.5px/1.4 var(--sans); color: var(--ink-whisper); }
+
+  /* Taste pass: no text under 12.5px */
+  .lang-btn { font-size: 13px; }
+  .letgo-row button { font-size: 13px; }
+  .lr-meta, .lr-footer-note { font-size: 12.5px; }
+
+  /* Taste pass: every tap area at least 44px */
+  .logo { position: relative; }
+  .logo::after { content: ""; position: absolute; inset: -6px 0; }
+  .lang-menu a { padding-top: 17px; padding-bottom: 17px; }
+  footer .footer-links > a::after { inset: -14px -10px; }
+  footer .footer-contact a::after { inset: -14px -14px; }
 </style>
 </head>
 <body>
@@ -1214,24 +1265,31 @@
 <!-- HERO -->
 <section class="hero">
   <div class="wrap">
-    <div class="eyebrow">Los sentimientos necesitan palabras • Un lugar tranquilo en internet</div>
     <h1>Escribe lo que <em>no puedes</em> decir en voz alta.</h1>
-    <p class="lede">
-      Un lugar tranquilo, privado, solo tuyo, para lo que llevas dentro — el peso que no puedes compartir y la alegría demasiado brillante para explicar. Una reflexión semanal escrita con tus propias palabras. Y cuando escribir no alcanza — una conversación con una persona real.
-    </p>
+    <div class="hero-body">
+      <div class="hero-copy">
+      <p class="lede">
+        Un lugar tranquilo, privado, solo tuyo, para lo que llevas dentro — el peso que no puedes compartir y la alegría demasiado brillante para explicar. Una reflexión semanal escrita con tus propias palabras. Y cuando escribir no alcanza — una conversación con una persona real.
+      </p>
 
-    <div class="hero-cta-group">
-      <a href="https://app.unspoken.global/?lang=es" class="cta-primary">Comenzar en silencio</a>
-      <a href="https://app.unspoken.global/?lang=es" class="cta-secondary">O inicia sesión</a>
+      <div class="hero-cta-group">
+        <a href="https://app.unspoken.global/?lang=es" class="cta-primary">Comenzar en silencio</a>
+        <a href="https://app.unspoken.global/?lang=es" class="cta-secondary">O inicia sesión</a>
+      </div>
+      <p class="cta-note">Gratis para empezar. Privado por defecto. Nadie lee lo que escribes excepto tú.</p>
+      </div>
+      <div class="hero-visual" role="img" aria-label="Un ejemplo de entrada y la carta del domingo">
+        <div class="hv-card hv-entry"><div class="hv-meta">Ejemplo · Martes · Cansancio</div><p>Día largo. Ya he dicho «estoy bien» tres veces y aún no es mediodía.</p></div>
+        <div class="hv-card hv-letter"><div class="hv-meta">Domingo · Tu carta</div><h3>Una semana de «estoy bien».</h3><p>El jueves escribiste otra cosa: «hoy pesa». Eso fue sincero.</p></div>
+        <div class="hv-cap">Un ejemplo. La tuya nace de tus propias palabras.</div>
+      </div>
     </div>
-    <p class="cta-note">Gratis para empezar. Privado por defecto. Nadie lee lo que escribes excepto tú.</p>
   </div>
 </section>
 
 <!-- WHISPERS (social proof via example entries) -->
 <section class="whispers fade-in">
   <div class="wrap">
-    <div class="section-label">— Algunas cosas que la gente lleva dentro —</div>
     <div class="whisper-marquee">
       <div class="whisper-row">
         <div class="whisper-track">
@@ -1339,7 +1397,7 @@
       </div>
     </div>
       <form class="letgo" novalidate aria-label="Escribe algo y suéltalo. No se guarda ni se envía nada.">
-      <div class="letgo-label">— O di una cosa, y suéltala —</div>
+      <div class="letgo-label">O di una cosa, y suéltala</div>
       <div class="letgo-row">
         <input type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Lo que nunca dijiste…" aria-label="Lo que nunca dijiste…">
         <button type="submit" disabled>Soltar</button>
@@ -1354,30 +1412,15 @@
 <section class="reflection-preview fade-in">
   <div class="wrap">
     <div class="reflection-copy">
-      <div class="micro-label">— Lo que recibes a cambio —</div>
-      <h2>La primera app que te <em>lee de vuelta</em> a ti mismo.</h2>
+      <h2>Una app que te devuelve tu propio reflejo.</h2>
       <p>La mayoría de las apps te dan un gráfico. Nosotros te damos una carta.</p>
       <p>Cada domingo, Unspoken te escribe tu semana de vuelta, con tus propias palabras y dibujos. No es terapia. No es una puntuación. Es un espejo.</p>
       <p>Verás la palabra a la que volvías una y otra vez, y la frase que importaba más de lo que creías.</p>
-      <div class="reflection-stats">
-        <div class="stat-item">
-          <div class="num">1</div>
-          <div class="lbl">Carta por semana</div>
-        </div>
-        <div class="stat-item">
-          <div class="num">∞</div>
-          <div class="lbl">Palabras que puedes escribir</div>
-        </div>
-        <div class="stat-item">
-          <div class="num">0</div>
-          <div class="lbl">Cosas compartidas sin tu permiso</div>
-        </div>
-      </div>
     </div>
 
     <div class="letter">
       <div class="letter-header">
-        <div class="letter-eyebrow">— Una carta de ejemplo —</div>
+        <div class="letter-eyebrow">Una carta de ejemplo</div>
         <div class="letter-date">20 de julio — 26 de julio</div>
       </div>
       <h3>Una semana que no dejó de <em>buscar a los demás</em>.</h3>
@@ -1386,7 +1429,7 @@
         <div class="letter-pullquote">«Creo que soy más feliz de lo que me permito admitir.»</div>
         <p>El lunes elegiste <strong>cansancio</strong> y el viernes, <strong>esperanza</strong>. Algo cambió entre medias. Quizá las personas de las que escribiste tuvieron algo que ver.</p>
       </div>
-      <div class="letter-footer">— Un ejemplo · La tuya será sobre tu semana —</div>
+      <div class="letter-footer">Un ejemplo · La tuya será sobre tu semana</div>
     </div>
   </div>
 </section>
@@ -1395,8 +1438,8 @@
 <section class="listening-room fade-in">
   <div class="wrap">
     <a href="https://app.unspoken.global/talk?lang=es" class="lr-visual lr-visual-link">
-      <div class="lr-visual-label">— La Sala de Escucha —</div>
-      <div class="lr-visual-title">Alguien está aquí<br>para <em>escucharte.</em></div>
+      <div class="lr-visual-label">La Sala de Escucha</div>
+      <div class="lr-visual-title">Alguien está aquí<br>para escucharte.</div>
 
       <div class="lr-listener">
         <div class="lr-listener-row">
@@ -1415,8 +1458,7 @@
     </a>
 
     <div class="lr-copy">
-      <div class="micro-label">— Cuando escribir no alcanza —</div>
-      <h2>A veces necesitas una <em>persona real</em> al otro lado.</h2>
+      <h2>A veces necesitas una persona real al otro lado.</h2>
       <p>Para los momentos en que escribir no alcanza, la Sala de Escucha está abierta.</p>
       <p>Durante el piloto, quien escucha es el fundador de Unspoken. A medida que crezcamos, se unirán oyentes capacitados y psicólogos.</p>
       <p>Tú permaneces anónimo. Al otro lado hay una persona real, contigo en silencio durante veinte minutos.</p>
@@ -1446,30 +1488,26 @@
 <!-- HOW IT WORKS -->
 <section class="how fade-in">
   <div class="wrap">
-    <h2 class="section-title">Cuatro pasos. Sin <em>rodeos.</em></h2>
+    <h2 class="section-title">Cómo funciona.</h2>
     <p class="section-intro">
       Unspoken no es una red social. No hay perfiles, ni likes, ni seguidores. Solo tú, la página, una persona real cuando la necesites, y una reflexión tranquila al final de la semana.
     </p>
     <div class="steps">
       <div class="step">
-        <div class="step-num">01</div>
         <h3 class="step-title">Escribe o dibuja</h3>
         <p class="step-text">Crea una cuenta gratis solo con tu email. Escribe, dibuja o dicta con tu voz. Nadie lo lee excepto tú.</p>
       </div>
       <div class="step">
-        <div class="step-num">02</div>
+        <h3 class="step-title">Tu carta semanal</h3>
+        <p class="step-text">Cada domingo, una carta escrita para ti con tus propias palabras y dibujos. No es un gráfico de ánimo. Es un espejo.</p>
+      </div>
+      <div class="step">
         <h3 class="step-title">Refleja un dibujo</h3>
         <p class="step-text">¿No sabes qué dibujaste? Toca Reflejar para una lectura breve y delicada de tus trazos. Nunca un diagnóstico.</p>
       </div>
       <div class="step">
-        <div class="step-num">03</div>
         <h3 class="step-title">Habla con una persona real</h3>
         <p class="step-text">Cuando escribir no alcanza, la Sala de Escucha se abre. Veinte minutos tranquilos con un ser humano.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">04</div>
-        <h3 class="step-title">Tu carta semanal</h3>
-        <p class="step-text">Cada domingo, una carta escrita para ti con tus propias palabras y dibujos. No es un gráfico de ánimo. Es un espejo.</p>
       </div>
     </div>
   </div>
@@ -1478,7 +1516,7 @@
 <!-- PROMISES -->
 <section class="promises fade-in">
   <div class="wrap">
-    <h2 class="section-title">Lo que <em>nunca</em> haremos.</h2>
+    <h2 class="section-title">Lo que nunca haremos.</h2>
     <p class="section-intro">Algunas promesas que ponemos por escrito antes de lanzar una sola función.</p>
     <div class="promise-list">
       <div class="promise">
