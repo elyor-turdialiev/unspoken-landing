@@ -1233,6 +1233,9 @@
   .lang-menu a { padding-top: 17px; padding-bottom: 17px; }
   footer .footer-links > a::after { inset: -14px -10px; }
   footer .footer-contact a::after { inset: -14px -14px; }
+
+  /* Examples: one quiet note under the strip instead of a label on every card */
+  .whispers-note { margin: 18px 0 0; text-align: center; font: italic 400 14px/1.4 var(--serif); color: var(--ink-soft); }
 </style>
 </head>
 <body>
@@ -1279,7 +1282,7 @@
       <p class="cta-note">Kostenlos. Privat von Anfang an. Niemand liest, was du schreibst, außer du.</p>
       </div>
       <div class="hero-visual" role="img" aria-label="Ein Beispiel-Eintrag und der Sonntagsbrief daraus">
-        <div class="hv-card hv-entry"><div class="hv-meta">Beispiel · Dienstag · Müde</div><p>Langer Tag. Schon dreimal „mir geht’s gut“ gesagt, und es ist noch nicht mal Mittag.</p></div>
+        <div class="hv-card hv-entry"><div class="hv-meta">Dienstag · Müde</div><p>Langer Tag. Schon dreimal „mir geht’s gut“ gesagt, und es ist noch nicht mal Mittag.</p></div>
         <div class="hv-card hv-letter"><div class="hv-meta">Sonntag · Dein Brief</div><h3>Eine Woche voller „gut“.</h3><p>Am Donnerstag hast du endlich „müde“ geschrieben. Das war ehrlich.</p></div>
         <div class="hv-cap">Ein Beispiel. Deiner entsteht aus deinen eigenen Worten.</div>
       </div>
@@ -1295,51 +1298,51 @@
         <div class="whisper-track">
           <div class="whisper-card">
             <p class="whisper-text">«Ich tue so lange so, als wäre alles in Ordnung, dass ich vergessen habe, wie sich in Ordnung wirklich anfühlt.»</p>
-            <div class="whisper-meta">Beispiel · Erleichtert</div>
+            <div class="whisper-meta">Erleichtert</div>
           </div>
           <div class="whisper-card">
             <p class="whisper-text">«Heute habe ich im Bus so gelacht, dass ein Fremder mitgelacht hat. Das will ich mir merken.»</p>
-            <div class="whisper-meta">Beispiel · Fröhlich</div>
+            <div class="whisper-meta">Fröhlich</div>
           </div>
           <div class="whisper-card">
             <p class="whisper-text">«Alle sagen, ich sei die Starke. Ich bin so müde, die Starke zu sein.»</p>
-            <div class="whisper-meta">Beispiel · Müde</div>
+            <div class="whisper-meta">Müde</div>
           </div>
           <div class="whisper-card">
             <p class="whisper-text">«An den Vater, den ich nie kennengelernt habe: Ich habe ein Leben aufgebaut, auf das du stolz gewesen wärst. Hoffe ich.»</p>
-            <div class="whisper-meta">Beispiel · Ein ungesendeter Brief</div>
+            <div class="whisper-meta">Ein ungesendeter Brief</div>
           </div>
           <div class="whisper-card">
             <p class="whisper-text">«Neue Stadt. Die Stille in dieser Wohnung ist lauter als alles andere.»</p>
-            <div class="whisper-meta">Beispiel · Allein</div>
+            <div class="whisper-meta">Allein</div>
           </div>
           <div class="whisper-card">
             <p class="whisper-text">«Prüfung bestanden. Niemand weiß, wie kurz ich davor war aufzugeben.»</p>
-            <div class="whisper-meta">Beispiel · Stolz</div>
+            <div class="whisper-meta">Stolz</div>
           </div>
           <div class="whisper-card" aria-hidden="true">
             <p class="whisper-text">«Ich tue so lange so, als wäre alles in Ordnung, dass ich vergessen habe, wie sich in Ordnung wirklich anfühlt.»</p>
-            <div class="whisper-meta">Beispiel · Erleichtert</div>
+            <div class="whisper-meta">Erleichtert</div>
           </div>
           <div class="whisper-card" aria-hidden="true">
             <p class="whisper-text">«Heute habe ich im Bus so gelacht, dass ein Fremder mitgelacht hat. Das will ich mir merken.»</p>
-            <div class="whisper-meta">Beispiel · Fröhlich</div>
+            <div class="whisper-meta">Fröhlich</div>
           </div>
           <div class="whisper-card" aria-hidden="true">
             <p class="whisper-text">«Alle sagen, ich sei die Starke. Ich bin so müde, die Starke zu sein.»</p>
-            <div class="whisper-meta">Beispiel · Müde</div>
+            <div class="whisper-meta">Müde</div>
           </div>
           <div class="whisper-card" aria-hidden="true">
             <p class="whisper-text">«An den Vater, den ich nie kennengelernt habe: Ich habe ein Leben aufgebaut, auf das du stolz gewesen wärst. Hoffe ich.»</p>
-            <div class="whisper-meta">Beispiel · Ein ungesendeter Brief</div>
+            <div class="whisper-meta">Ein ungesendeter Brief</div>
           </div>
           <div class="whisper-card" aria-hidden="true">
             <p class="whisper-text">«Neue Stadt. Die Stille in dieser Wohnung ist lauter als alles andere.»</p>
-            <div class="whisper-meta">Beispiel · Allein</div>
+            <div class="whisper-meta">Allein</div>
           </div>
           <div class="whisper-card" aria-hidden="true">
             <p class="whisper-text">«Prüfung bestanden. Niemand weiß, wie kurz ich davor war aufzugeben.»</p>
-            <div class="whisper-meta">Beispiel · Stolz</div>
+            <div class="whisper-meta">Stolz</div>
           </div>
         </div>
       </div>
@@ -1347,55 +1350,56 @@
         <div class="whisper-track">
           <div class="whisper-card">
             <p class="whisper-text">«Ich habe dieses Jahr siebenhundert Mal in meinem Kopf gekündigt. Morgen mache ich es wirklich.»</p>
-            <div class="whisper-meta">Beispiel · Hoffnungsvoll</div>
+            <div class="whisper-meta">Hoffnungsvoll</div>
           </div>
           <div class="whisper-card">
             <p class="whisper-text">«Ich vermisse, wer ich war, bevor ich gelernt habe, vorsichtig zu sein.»</p>
-            <div class="whisper-meta">Beispiel · Sehnsüchtig</div>
+            <div class="whisper-meta">Sehnsüchtig</div>
           </div>
           <div class="whisper-card">
             <p class="whisper-text">«Ich habe deine Sprachnachricht noch. Ich höre sie nicht an. Ich muss nur wissen, dass sie da ist.»</p>
-            <div class="whisper-meta">Beispiel · In Trauer</div>
+            <div class="whisper-meta">In Trauer</div>
           </div>
           <div class="whisper-card">
             <p class="whisper-text">«Heute habe ich Nein gesagt, freundlich und klar. Meine Hände haben gezittert, aber ich habe es gesagt.»</p>
-            <div class="whisper-meta">Beispiel · Gefestigt</div>
+            <div class="whisper-meta">Gefestigt</div>
           </div>
           <div class="whisper-card">
             <p class="whisper-text">«Meine Mutter hat gefragt, ob ich glücklich bin. Ich habe zu schnell Ja gesagt.»</p>
-            <div class="whisper-meta">Beispiel · Schwer ums Herz</div>
+            <div class="whisper-meta">Schwer ums Herz</div>
           </div>
           <div class="whisper-card">
             <p class="whisper-text">«An manchen Tagen muss mich niemand reparieren. Ich brauche nur jemanden, der sagt: Ich höre dich.»</p>
-            <div class="whisper-meta">Beispiel · Zart</div>
+            <div class="whisper-meta">Zart</div>
           </div>
           <div class="whisper-card" aria-hidden="true">
             <p class="whisper-text">«Ich habe dieses Jahr siebenhundert Mal in meinem Kopf gekündigt. Morgen mache ich es wirklich.»</p>
-            <div class="whisper-meta">Beispiel · Hoffnungsvoll</div>
+            <div class="whisper-meta">Hoffnungsvoll</div>
           </div>
           <div class="whisper-card" aria-hidden="true">
             <p class="whisper-text">«Ich vermisse, wer ich war, bevor ich gelernt habe, vorsichtig zu sein.»</p>
-            <div class="whisper-meta">Beispiel · Sehnsüchtig</div>
+            <div class="whisper-meta">Sehnsüchtig</div>
           </div>
           <div class="whisper-card" aria-hidden="true">
             <p class="whisper-text">«Ich habe deine Sprachnachricht noch. Ich höre sie nicht an. Ich muss nur wissen, dass sie da ist.»</p>
-            <div class="whisper-meta">Beispiel · In Trauer</div>
+            <div class="whisper-meta">In Trauer</div>
           </div>
           <div class="whisper-card" aria-hidden="true">
             <p class="whisper-text">«Heute habe ich Nein gesagt, freundlich und klar. Meine Hände haben gezittert, aber ich habe es gesagt.»</p>
-            <div class="whisper-meta">Beispiel · Gefestigt</div>
+            <div class="whisper-meta">Gefestigt</div>
           </div>
           <div class="whisper-card" aria-hidden="true">
             <p class="whisper-text">«Meine Mutter hat gefragt, ob ich glücklich bin. Ich habe zu schnell Ja gesagt.»</p>
-            <div class="whisper-meta">Beispiel · Schwer ums Herz</div>
+            <div class="whisper-meta">Schwer ums Herz</div>
           </div>
           <div class="whisper-card" aria-hidden="true">
             <p class="whisper-text">«An manchen Tagen muss mich niemand reparieren. Ich brauche nur jemanden, der sagt: Ich höre dich.»</p>
-            <div class="whisper-meta">Beispiel · Zart</div>
+            <div class="whisper-meta">Zart</div>
           </div>
         </div>
       </div>
     </div>
+    <p class="whispers-note">Das sind Beispiele. Was du schreibst, bleibt deins.</p>
       <form class="letgo" novalidate aria-label="Schreib etwas und lass es los. Nichts wird gespeichert oder gesendet.">
       <div class="letgo-label">Sag eine Sache. Lass sie los</div>
       <div class="letgo-row">
@@ -1549,7 +1553,6 @@
       <a href="https://app.unspoken.global/?lang=de" class="cta-primary cta-primary-large">Leise beginnen</a>
       <a href="https://app.unspoken.global/?lang=de" class="cta-secondary">Schon ein Konto? Anmelden.</a>
     </div>
-    <p class="cta-note">Kostenlos · Privat von Anfang an · Jederzeit gehen</p>
   </div>
 </section>
 

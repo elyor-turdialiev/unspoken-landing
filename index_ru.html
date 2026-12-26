@@ -1236,6 +1236,9 @@
   .lang-menu a { padding-top: 17px; padding-bottom: 17px; }
   footer .footer-links > a::after { inset: -14px -10px; }
   footer .footer-contact a::after { inset: -14px -14px; }
+
+  /* Examples: one quiet note under the strip instead of a label on every card */
+  .whispers-note { margin: 18px 0 0; text-align: center; font: italic 400 14px/1.4 var(--serif); color: var(--ink-soft); }
 </style>
 </head>
 <body>
@@ -1282,7 +1285,7 @@
       <p class="cta-note">Бесплатно. Приватно по умолчанию. Это читаешь только ты.</p>
       </div>
       <div class="hero-visual" role="img" aria-label="Пример записи и воскресного письма">
-        <div class="hv-card hv-entry"><div class="hv-meta">Пример · Вторник · Усталость</div><p>Длинный день. Уже трижды говорю «всё нормально», а ещё нет и обеда.</p></div>
+        <div class="hv-card hv-entry"><div class="hv-meta">Вторник · Усталость</div><p>Длинный день. Уже трижды говорю «всё нормально», а ещё нет и обеда.</p></div>
         <div class="hv-card hv-letter"><div class="hv-meta">Воскресенье · Твоё письмо</div><h3>Неделя слов «всё нормально».</h3><p>В четверг вместо этого в записи появилось «тяжело». Это было честно.</p></div>
         <div class="hv-cap">Пример. Твоё письмо будет из твоих собственных слов.</div>
       </div>
@@ -1298,51 +1301,51 @@
         <div class="whisper-track">
           <div class="whisper-card">
             <p class="whisper-text">«Я так долго делал вид, что всё в порядке, что забыл, каково это — когда действительно в порядке.»</p>
-            <div class="whisper-meta">Пример · С облегчением</div>
+            <div class="whisper-meta">С облегчением</div>
           </div>
           <div class="whisper-card">
             <p class="whisper-text">«Сегодня я так смеялась в автобусе, что незнакомый человек засмеялся вместе со мной. Хочу это запомнить.»</p>
-            <div class="whisper-meta">Пример · Радостно</div>
+            <div class="whisper-meta">Радостно</div>
           </div>
           <div class="whisper-card">
             <p class="whisper-text">«Все говорят, что я сильная. Я так устала быть сильной.»</p>
-            <div class="whisper-meta">Пример · Устала</div>
+            <div class="whisper-meta">Усталость</div>
           </div>
           <div class="whisper-card">
             <p class="whisper-text">«Отцу, которого я никогда не видел: я построил жизнь, которой ты бы гордился. Надеюсь.»</p>
-            <div class="whisper-meta">Пример · Неотправленное письмо</div>
+            <div class="whisper-meta">Неотправленное письмо</div>
           </div>
           <div class="whisper-card">
             <p class="whisper-text">«Новый город. Тишина в этой квартире громче всего на свете.»</p>
-            <div class="whisper-meta">Пример · Одиноко</div>
+            <div class="whisper-meta">Одиноко</div>
           </div>
           <div class="whisper-card">
             <p class="whisper-text">«Сдала экзамен. Никто не знает, как близко я была к тому, чтобы сдаться.»</p>
-            <div class="whisper-meta">Пример · С гордостью</div>
+            <div class="whisper-meta">С гордостью</div>
           </div>
           <div class="whisper-card" aria-hidden="true">
             <p class="whisper-text">«Я так долго делал вид, что всё в порядке, что забыл, каково это — когда действительно в порядке.»</p>
-            <div class="whisper-meta">Пример · С облегчением</div>
+            <div class="whisper-meta">С облегчением</div>
           </div>
           <div class="whisper-card" aria-hidden="true">
             <p class="whisper-text">«Сегодня я так смеялась в автобусе, что незнакомый человек засмеялся вместе со мной. Хочу это запомнить.»</p>
-            <div class="whisper-meta">Пример · Радостно</div>
+            <div class="whisper-meta">Радостно</div>
           </div>
           <div class="whisper-card" aria-hidden="true">
             <p class="whisper-text">«Все говорят, что я сильная. Я так устала быть сильной.»</p>
-            <div class="whisper-meta">Пример · Устала</div>
+            <div class="whisper-meta">Усталость</div>
           </div>
           <div class="whisper-card" aria-hidden="true">
             <p class="whisper-text">«Отцу, которого я никогда не видел: я построил жизнь, которой ты бы гордился. Надеюсь.»</p>
-            <div class="whisper-meta">Пример · Неотправленное письмо</div>
+            <div class="whisper-meta">Неотправленное письмо</div>
           </div>
           <div class="whisper-card" aria-hidden="true">
             <p class="whisper-text">«Новый город. Тишина в этой квартире громче всего на свете.»</p>
-            <div class="whisper-meta">Пример · Одиноко</div>
+            <div class="whisper-meta">Одиноко</div>
           </div>
           <div class="whisper-card" aria-hidden="true">
             <p class="whisper-text">«Сдала экзамен. Никто не знает, как близко я была к тому, чтобы сдаться.»</p>
-            <div class="whisper-meta">Пример · С гордостью</div>
+            <div class="whisper-meta">С гордостью</div>
           </div>
         </div>
       </div>
@@ -1350,55 +1353,56 @@
         <div class="whisper-track">
           <div class="whisper-card">
             <p class="whisper-text">«Я увольнялся в голове семьсот раз за этот год. Завтра сделаю это по-настоящему.»</p>
-            <div class="whisper-meta">Пример · Полон надежды</div>
+            <div class="whisper-meta">С надеждой</div>
           </div>
           <div class="whisper-card">
             <p class="whisper-text">«Скучаю по себе — тому, кем я был, пока не научился осторожности.»</p>
-            <div class="whisper-meta">Пример · С тоской</div>
+            <div class="whisper-meta">С тоской</div>
           </div>
           <div class="whisper-card">
             <p class="whisper-text">«Твоё голосовое до сих пор у меня. Я его не слушаю. Мне просто нужно знать, что оно есть.»</p>
-            <div class="whisper-meta">Пример · В горе</div>
+            <div class="whisper-meta">В горе</div>
           </div>
           <div class="whisper-card">
             <p class="whisper-text">«Сегодня я сказал «нет» — мягко и чётко. Руки дрожали, но я сказал.»</p>
-            <div class="whisper-meta">Пример · Уверенно</div>
+            <div class="whisper-meta">Уверенно</div>
           </div>
           <div class="whisper-card">
             <p class="whisper-text">«Мама спросила, счастлив ли я. Я ответил «да» слишком быстро.»</p>
-            <div class="whisper-meta">Пример · Тяжело</div>
+            <div class="whisper-meta">Тяжело</div>
           </div>
           <div class="whisper-card">
             <p class="whisper-text">«Иногда меня не нужно чинить. Нужно просто, чтобы кто-то сказал: я тебя слышу.»</p>
-            <div class="whisper-meta">Пример · Нежно</div>
+            <div class="whisper-meta">Нежно</div>
           </div>
           <div class="whisper-card" aria-hidden="true">
             <p class="whisper-text">«Я увольнялся в голове семьсот раз за этот год. Завтра сделаю это по-настоящему.»</p>
-            <div class="whisper-meta">Пример · Полон надежды</div>
+            <div class="whisper-meta">С надеждой</div>
           </div>
           <div class="whisper-card" aria-hidden="true">
             <p class="whisper-text">«Скучаю по себе — тому, кем я был, пока не научился осторожности.»</p>
-            <div class="whisper-meta">Пример · С тоской</div>
+            <div class="whisper-meta">С тоской</div>
           </div>
           <div class="whisper-card" aria-hidden="true">
             <p class="whisper-text">«Твоё голосовое до сих пор у меня. Я его не слушаю. Мне просто нужно знать, что оно есть.»</p>
-            <div class="whisper-meta">Пример · В горе</div>
+            <div class="whisper-meta">В горе</div>
           </div>
           <div class="whisper-card" aria-hidden="true">
             <p class="whisper-text">«Сегодня я сказал «нет» — мягко и чётко. Руки дрожали, но я сказал.»</p>
-            <div class="whisper-meta">Пример · Уверенно</div>
+            <div class="whisper-meta">Уверенно</div>
           </div>
           <div class="whisper-card" aria-hidden="true">
             <p class="whisper-text">«Мама спросила, счастлив ли я. Я ответил «да» слишком быстро.»</p>
-            <div class="whisper-meta">Пример · Тяжело</div>
+            <div class="whisper-meta">Тяжело</div>
           </div>
           <div class="whisper-card" aria-hidden="true">
             <p class="whisper-text">«Иногда меня не нужно чинить. Нужно просто, чтобы кто-то сказал: я тебя слышу.»</p>
-            <div class="whisper-meta">Пример · Нежно</div>
+            <div class="whisper-meta">Нежно</div>
           </div>
         </div>
       </div>
     </div>
+    <p class="whispers-note">Это примеры. То, что ты пишешь, остаётся твоим.</p>
       <form class="letgo" novalidate aria-label="Напиши что-нибудь и отпусти. Ничего не сохраняется и не отправляется.">
       <div class="letgo-label">Или скажи одно, и отпусти</div>
       <div class="letgo-row">
@@ -1552,7 +1556,6 @@
       <a href="https://app.unspoken.global/?lang=ru" class="cta-primary cta-primary-large">Начать тихо</a>
       <a href="https://app.unspoken.global/?lang=ru" class="cta-secondary">Уже есть аккаунт? Войти.</a>
     </div>
-    <p class="cta-note">Бесплатно · Приватно по умолчанию · Уйти можно в любой момент</p>
   </div>
 </section>
 
